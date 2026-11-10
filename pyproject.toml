@@ -1,0 +1,78 @@
+[project]
+name = "io-brand"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "antoine-caillebotte",email = "caillebotte.antoine@cospirit.com"}
+]
+requires-python = ">=3.12,<4.0"
+dependencies = [
+    "numpy (>=2.4.6,<3.0.0)",
+    "matplotlib (>=3.11.0,<4.0.0)",
+    "scipy (>=1.17.1,<2.0.0)",
+    "pyomo (>=6.10.1,<7.0.0)",
+    "idaes-pse (>=2.11.0,<3.0.0)",
+    "deap (>=1.4.4,<2.0.0)",
+    "scikit-learn (>=1.9.0,<2.0.0)",
+    "seaborn (>=0.13.2,<0.14.0)",
+    "pandas (>=3.0.5,<4.0.0)",
+    "openpyxl (>=3.1.5,<4.0.0)",
+    "statsmodels (>=0.15.0,<0.16.0)"
+]
+
+
+[tool.vulture]
+paths = ["src/memodememo", "whitelist.py"]
+min_confidence = 60
+sort_by_size = true
+
+[tool.ruff.lint]
+extend-select = ["F401", "F841", "ARG"]
+
+[tool.pylint.basic]
+# X / Z : matrices de variables explicatives (convention scikit-learn)
+good-names-rgxs = ["^[XZ](_[a-z0-9]+)?$"]
+# pas de docstring exigée pour les fonctions privées ni pour les tests
+no-docstring-rgx = "^(_|test_)"
+
+[tool.pylint.design]
+# les fonctions de tracé exposent de nombreux paramètres de style keyword-only
+max-args = 10
+max-positional-arguments = 6
+max-locals = 20
+
+[tool.pylint.format]
+max-line-length = 100
+
+[tool.pylint.parameter_documentation]
+default-docstring-type = "numpy"
+
+[tool.deptry]
+known_first_party = ["memodememo"]
+
+[tool.deptry.per_rule_ignores]
+DEP002 = ["ipython"]
+
+[tool.poetry]
+packages = [
+    { include = "memodememo", from = "src" },
+]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "jupyter (>=1.1.1,<2.0.0)",
+    "ipykernel (>=7.4.0,<8.0.0)",
+    "pytest (>=8)",
+    "nbdime (>=4)",
+    "vulture (>=2.16,<3.0)",
+    "deptry (>=0.25.1,<0.26.0)",
+    "pylint (>=4.1.3,<5.0.0)",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

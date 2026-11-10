@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+
+# Build and packaging
+build/
+dist/
+work/
+work_*
+data/
+
+# IDEs and OS
+.vscode/
+.github/
+.claude/
+
+diagnostic_out/
+reports/
+*.env

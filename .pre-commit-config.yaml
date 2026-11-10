@@ -1,0 +1,53 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.2.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.6.9
+    hooks:
+      - id: ruff
+        args: ["--select", "F401,F841,ARG", "--fix"]
+      - id: ruff-format
+
+  - repo: https://github.com/osprey-oss/deptry.git
+    rev: 0.25.0
+    hooks:
+      - id: deptry
+        entry: poetry run deptry .
+
+  - repo: local
+    hooks:
+      - id: vulture
+        name: vulture
+        entry: poetry run vulture
+        language: system
+        types: [python]
+        pass_filenames: false
+
+      - id: pylint
+        name: pylint
+        entry: poetry run python -m pylint
+        language: system
+        types: [python]
+        # un seul process : évite N pylint parallèles (chargeant pandas/sklearn) et l'OOM
+        require_serial: true
+        args:
+          [
+            "-rn",
+            "-sn",
+            "--load-plugins=pylint.extensions.docparams",
+            "--accept-no-yields-doc=no",
+            "--accept-no-return-doc=no",
+            "--accept-no-raise-doc=no",
+            "--accept-no-param-doc=no",
+          ]
+
+      - id: pytest
+        name: pytest
+        entry: poetry run pytest
+        language: system
+        types: [python]
+        pass_filenames: false
