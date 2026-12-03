@@ -13,9 +13,7 @@ work_*
 data/
 
 # IDEs and OS
-.vscode/
 .github/
-.claude/
 
 diagnostic_out/
 reports/
