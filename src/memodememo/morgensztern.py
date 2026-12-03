@@ -271,3 +271,39 @@ def morgensztern(
                 calculated_scores.append(score)
 
     return np.array(calculated_scores)
+
+
+def morgensztern_from_beta(
+    gamma: np.ndarray,
+    grp_ref: float = 150,
+    beta_base: float = 0.15,
+    format_coeff: float = 1.0,
+) -> np.ndarray:
+    """Run :func:`morgensztern` from a base beta and a format coefficient.
+
+    Convenience signature used by the optimizers in :mod:`memodememo.sa`
+    and :mod:`memodememo.neopt`, with a full coverage.
+
+    Parameters
+    ----------
+    gamma : np.ndarray
+        Weekly GRP distribution, in share of ``grp_ref`` (one value per week).
+    grp_ref : float, default 150
+        Reference GRP: week ``w`` receives ``gamma[w] * grp_ref / 100`` contacts.
+    beta_base : float, default 0.15
+        Base Morgensztern beta coefficient.
+    format_coeff : float, default 1.0
+        Multiplicative format coefficient applied to ``beta_base``
+        (the adjusted beta is capped at ``0.999``).
+
+    Returns
+    -------
+    np.ndarray
+        Memorization score for each week, same length as ``gamma``.
+    """
+    return morgensztern(
+        beta_adjusted=min(beta_base * format_coeff, 0.999),
+        grp=grp_ref,
+        coverage=1.0,
+        gamma=np.asarray(gamma, dtype=float),
+    )
