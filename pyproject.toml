@@ -28,7 +28,8 @@ extend-select = ["F401", "F841", "ARG"]
 
 [tool.pylint.basic]
 # X / Z : matrices de variables explicatives (convention scikit-learn)
-good-names-rgxs = ["^[XZ](_[a-z0-9]+)?$"]
+# G / T : GRP et température (notation mathématique des optimiseurs)
+good-names-rgxs = ["^[XZ](_[a-z0-9]+)?$", "^[GT](_[a-z0-9]+)*$"]
 # pas de docstring exigée pour les fonctions privées ni pour les tests
 no-docstring-rgx = "^(_|test_)"
 
@@ -37,6 +38,12 @@ no-docstring-rgx = "^(_|test_)"
 max-args = 10
 max-positional-arguments = 6
 max-locals = 20
+# modèles et optimiseurs : hyperparamètres + résultats exposés en attributs
+max-attributes = 20
+
+[tool.pylint.similarities]
+# neopt et sa ont des fonctions de tracé de résultat volontairement parallèles
+min-similarity-lines = 15
 
 [tool.pylint.format]
 max-line-length = 100

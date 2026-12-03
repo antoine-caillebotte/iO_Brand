@@ -1,2 +1,22 @@
-# poetry run vulture src/mon_package --make-whitelist > whitelist.py
 # poetry run vulture src/memodememo --make-whitelist > whitelist.py
+# API publique de memodememo (utilisée par les notebooks / tests, pas en interne)
+
+_.c2  # unused attribute (src/memodememo/minlp.py:77)
+_.c3  # unused attribute (src/memodememo/minlp.py:80)
+_.rsquared_  # unused attribute (src/memodememo/models.py:69)
+_.summary_  # unused attribute (src/memodememo/models.py:89)
+_.summary_  # unused attribute (src/memodememo/models.py:218)
+_.rsquared_  # unused attribute (src/memodememo/models.py:233)
+_.z_vars  # unused attribute (src/memodememo/neopt.py:105)
+_.z_vars  # unused attribute (src/memodememo/neopt.py:187)
+_.decode_gamma  # unused method (src/memodememo/support.py:95)
+_.upper_bounds  # unused property (src/memodememo/support.py:60)
+_.lower_bounds  # unused property (src/memodememo/support.py:53)
+_.snap_to_allowed_gamma  # unused method (src/memodememo/support.py:87)
+power_basis  # unused function (src/memodememo/models.py:298)
+poly_basis  # unused function (src/memodememo/models.py:273)
+plot_variable  # unused function (src/memodememo/variable.py:108)
+simulated_annealing_discrete  # API publique (notebooks)
+OLSModel  # unused class (src/memodememo/models.py:13)
+PiecewiseModel  # unused class (src/memodememo/models.py:311)
+MixedEffectsModel  # unused class (src/memodememo/models.py:110)

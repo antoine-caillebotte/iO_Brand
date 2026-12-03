@@ -32,6 +32,8 @@ repos:
         entry: poetry run python -m pylint
         language: system
         types: [python]
+        # whitelist vulture : noms nus volontairement non définis
+        exclude: ^whitelist\.py$
         # un seul process : évite N pylint parallèles (chargeant pandas/sklearn) et l'OOM
         require_serial: true
         args:
