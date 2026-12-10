@@ -1,4 +1,4 @@
-"""Tests du modèle de Morgensztern (:mod:`memodememo.morgensztern`)."""
+"""Tests du modèle de Morgensztern (:mod:`memodememo.utils.morgensztern`)."""
 
 import numpy as np
 

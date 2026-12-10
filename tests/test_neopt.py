@@ -1,10 +1,10 @@
-"""Tests des optimiseurs MINLP (:mod:`memodememo.neopt`)."""
+"""Tests des optimiseurs MINLP (:mod:`memodememo.optimization.neopt`)."""
 
 import numpy as np
 
 from memodememo import morgensztern
-from memodememo.morgensztern import morgensztern_from_beta
-from memodememo.neopt import MorgenszternMINLP, branch_and_bound_exact
+from memodememo.utils.morgensztern import morgensztern_from_beta
+from memodememo.optimization.neopt import MorgenszternMINLP, branch_and_bound_exact
 
 
 def test_morgensztern_from_beta_matches_morgensztern():

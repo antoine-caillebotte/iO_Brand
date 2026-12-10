@@ -1,8 +1,8 @@
-"""Tests du recuit simulé (:mod:`memodememo.sa`)."""
+"""Tests du recuit simulé (:mod:`memodememo.optimization.sa`)."""
 
 import numpy as np
 
-from memodememo.sa import (
+from memodememo.optimization.sa import (
     SADiscreteState,
     SAState,
     cost_discrete,
@@ -12,7 +12,7 @@ from memodememo.sa import (
     simulated_annealing,
     simulated_annealing_discrete,
 )
-from memodememo.support import Context
+from memodememo.utils.support import Context
 
 
 def test_sa_state_to_gamma_sums_to_one():

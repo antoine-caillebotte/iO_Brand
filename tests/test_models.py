@@ -1,4 +1,4 @@
-"""Tests des modèles de régression (:mod:`memodememo.models`)."""
+"""Tests des modèles de régression (:mod:`memodememo.utils.models`)."""
 
 import numpy as np
 import pandas as pd

@@ -3,7 +3,7 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-from memodememo.support import Campaign, Context, OptimizeCampaign
+from memodememo.utils.support import Campaign, Context, OptimizeCampaign
 
 # Colors definition
 COLORS = {

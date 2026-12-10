@@ -2,7 +2,7 @@
 """Optimisation de la répartition GRP par recuit simulé (simulated annealing).
 
 Migré depuis ``work_memodememo_optim/SA.py`` : la copie locale du modèle de
-Morgensztern est remplacée par :func:`memodememo.morgensztern.morgensztern_from_beta`.
+Morgensztern est remplacée par :func:`memodememo.utils.morgensztern.morgensztern_from_beta`.
 """
 
 from dataclasses import dataclass
@@ -12,8 +12,8 @@ import matplotlib.ticker as mticker
 import numpy as np
 from matplotlib import gridspec
 
-from memodememo.morgensztern import morgensztern_from_beta as morgensztern
-from memodememo.support import Context
+from memodememo.utils.morgensztern import morgensztern_from_beta as morgensztern
+from memodememo.utils.support import Context
 
 # ─────────────────────────────────────────────────────────────────
 # État de la solution : vecteur binaire + amplitudes

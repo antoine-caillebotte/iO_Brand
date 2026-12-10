@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.optimize import Bounds, minimize
 
-from memodememo.support import Campaign, Context, OptimizeCampaign
+from memodememo.utils.support import Campaign, Context, OptimizeCampaign
 
 context = Context(
     grp_budget=300 * 10,

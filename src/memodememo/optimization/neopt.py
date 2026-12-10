@@ -7,7 +7,7 @@ Deux méthodes :
 
 Migré depuis ``work_memodememo_optim/NEOPT.py`` : les trois copies locales du
 modèle de Morgensztern sont remplacées par
-:func:`memodememo.morgensztern.morgensztern_from_beta`.
+:func:`memodememo.utils.morgensztern.morgensztern_from_beta`.
 """
 
 import time
@@ -19,7 +19,7 @@ from matplotlib import gridspec
 from pyscipopt import Model, quicksum
 from scipy.optimize import Bounds, minimize
 
-from memodememo.morgensztern import morgensztern_from_beta as morgensztern
+from memodememo.utils.morgensztern import morgensztern_from_beta as morgensztern
 
 # ─────────────────────────────────────────────────────────────────
 # Stratégie MINLP : outer approximation + branch-and-bound SCIP

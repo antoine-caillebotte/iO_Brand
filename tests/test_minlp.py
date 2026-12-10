@@ -1,10 +1,10 @@
-"""Tests du modèle MINLP Pyomo (:mod:`memodememo.minlp`)."""
+"""Tests du modèle MINLP Pyomo (:mod:`memodememo.optimization.minlp`)."""
 
 import pytest
 from pyomo.common.errors import PyomoException
 
 from memodememo import Context
-from memodememo.minlp import build_model
+from memodememo.optimization.minlp import build_model
 
 
 @pytest.mark.xfail(

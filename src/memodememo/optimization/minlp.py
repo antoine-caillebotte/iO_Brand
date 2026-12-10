@@ -16,7 +16,7 @@ Solveur : Bonmin (MINLP) ou Ipopt (relaxation continue NLP).
 Migré depuis ``work_memodememo_optim/minlp.py``.
 
 .. warning::
-    En l'état, :func:`build_model` échoue : :func:`memodememo.morgensztern.morgensztern`
+    En l'état, :func:`build_model` échoue : :func:`memodememo.utils.morgensztern.morgensztern`
     contient des branchements (``if gamma > 0``) qui ne peuvent pas être évalués
     sur des variables Pyomo (``PyomoException``). Pour que ce modèle fonctionne, il
     faut exprimer m(γ) autrement, par exemple via les variables binaires ``w`` ou
@@ -25,7 +25,7 @@ Migré depuis ``work_memodememo_optim/minlp.py``.
 
 import pyomo.environ as pyo
 
-from memodememo.support import Context
+from memodememo.utils.support import Context
 
 
 def build_model(context: Context, n: int | None = None) -> pyo.ConcreteModel:

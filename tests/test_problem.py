@@ -1,4 +1,4 @@
-"""Tests du problème d'optimisation générique (:mod:`memodememo.problem`)."""
+"""Tests du problème d'optimisation générique (:mod:`memodememo.optimization.problem`)."""
 
 import numpy as np
 

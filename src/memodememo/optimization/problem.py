@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 from typing import Callable, Generator
 import numpy as np
 
-from .variable import Variable
+from memodememo.optimization.variable import Variable
 
 
 @dataclass

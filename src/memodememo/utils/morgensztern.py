@@ -281,8 +281,8 @@ def morgensztern_from_beta(
 ) -> np.ndarray:
     """Run :func:`morgensztern` from a base beta and a format coefficient.
 
-    Convenience signature used by the optimizers in :mod:`memodememo.sa`
-    and :mod:`memodememo.neopt`, with a full coverage.
+    Convenience signature used by the optimizers in :mod:`memodememo.optimization.sa`
+    and :mod:`memodememo.optimization.neopt`, with a full coverage.
 
     Parameters
     ----------

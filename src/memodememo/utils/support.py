@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from memodememo.morgensztern import morgensztern
+from memodememo.utils.morgensztern import morgensztern
 
 # ── Constants ────────────────────────────────────────────────────────────────
 FORMAT_COEFFICIENTS = {10: 0.6, 20: 0.85, 30: 1.0, 40: 1.12, 50: 1.22}
@@ -322,8 +322,8 @@ class OptimizeCampaign:
             Vue de tracé de cette campagne.
         """
         # Import différé : CampaignPlot hérite d'OptimizeCampaign, donc
-        # memodememo.plotting doit importer ce module à l'exécution.
-        from memodememo.plotting import (  # pylint: disable=import-outside-toplevel,cyclic-import
+        # memodememo.utils.plotting doit importer ce module à l'exécution.
+        from memodememo.utils.plotting import (  # pylint: disable=import-outside-toplevel,cyclic-import
             CampaignPlot,
         )
 

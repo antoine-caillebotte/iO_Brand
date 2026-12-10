@@ -1,4 +1,4 @@
-"""Tests des objets de campagne (:mod:`memodememo.support`)."""
+"""Tests des objets de campagne (:mod:`memodememo.utils.support`)."""
 
 import numpy as np
 import pytest
